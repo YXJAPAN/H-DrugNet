@@ -1,0 +1,15 @@
+{
+  "epochs": 500,
+  "patience": 20,
+  "batch_size": 10,
+  "seed": 20261125,
+  "lr": 0.0001,
+  "weight_decay": 0.001,
+  "pooling": "diffpool",
+  "depth": 3,
+  "alpha": 0.15,
+  "lambda_link": 1.0,
+  "lambda_entropy": 0.1,
+  "clusters": 64,
+  "variant": "full"
+}

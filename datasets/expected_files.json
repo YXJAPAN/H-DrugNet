@@ -1,0 +1,22 @@
+{
+  "raw_frequency_750.mat": {
+    "sha256": "f07927798f0b68c590ef5211ba7bbc7ac07678304c3d1cef40a79a522822644a",
+    "size_bytes": 6093000
+  },
+  "mask_mat_750.mat": {
+    "sha256": "3f982a5768c04d97248f254c9556176459dcc8b6636ac6b8f41bdbb931640722",
+    "size_bytes": 59640768
+  },
+  "blind_mask_mat_750.mat": {
+    "sha256": "da98f887417ca4233e9a4d57ced270ad06b06a29e4fdd8f39a017e2229f81ed4",
+    "size_bytes": 59640768
+  },
+  "drug_SMILES_750.csv": {
+    "sha256": "6d709557d9ac5353f2f59a997c56a10a2323a4d9695ae54f259e3bfd2f6ef49e",
+    "size_bytes": 64858
+  },
+  "side_effect_label_750.mat": {
+    "sha256": "9c484ae159507aa6e82716835ad04550d49cdf6669eb16929f7a3df5826377c9",
+    "size_bytes": 1041176
+  }
+}

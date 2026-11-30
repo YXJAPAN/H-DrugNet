@@ -1,0 +1,91 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "id": "no_cam",
+      "label": "CAM contribution disabled (alpha=0)",
+      "completed_folds": 10,
+      "missing_folds": [],
+      "complete_10fold": true,
+      "definition": "Both drug/effect interaction contributions disabled; reuse validated alpha0 outputs. CAM computation is not physically removed.",
+      "reused": true
+    },
+    {
+      "id": "no_hslm",
+      "label": "Without HSLM drug branch",
+      "completed_folds": 10,
+      "missing_folds": [],
+      "complete_10fold": true,
+      "definition": "Drug structural encoder and pooling removed. CAM drug representation renormalized to weight1; side-effect GAM/CAM fusion unchanged.",
+      "reused": false
+    },
+    {
+      "id": "topology_only",
+      "label": "Molecular topology only",
+      "completed_folds": 10,
+      "missing_folds": [],
+      "complete_10fold": true,
+      "definition": "All atom attributes replaced by identical109D vector e1; graph topology retained in both drug pathways. Side-effect MedDRA inputs retained. Not IGMC.",
+      "reused": false
+    },
+    {
+      "id": "frozen_encoder",
+      "label": "Frozen pretrained drug encoder",
+      "completed_folds": 10,
+      "missing_folds": [],
+      "complete_10fold": true,
+      "definition": "Same-fold fitting-only supervised drug GAT+DiffPool reused and frozen. CAM/effect GAM/heads freshly initialized and trainable. Not a generic fixed-embedding baseline.",
+      "reused": false
+    },
+    {
+      "id": "finetune_encoder",
+      "label": "Trainable pretrained drug encoder",
+      "completed_folds": 10,
+      "missing_folds": [],
+      "complete_10fold": true,
+      "definition": "Same drug checkpoint and same remaining initialization as frozen_encoder; drug encoder trainable. Both share pretraining cost.",
+      "reused": false
+    },
+    {
+      "id": "clusters16",
+      "label": "Clusters C=16",
+      "completed_folds": 10,
+      "missing_folds": [],
+      "complete_10fold": true,
+      "definition": "Only latent cluster count changed from fixed full model.",
+      "reused": false
+    },
+    {
+      "id": "clusters64",
+      "label": "Clusters C=64",
+      "completed_folds": 10,
+      "missing_folds": [],
+      "complete_10fold": true,
+      "definition": "Only latent cluster count changed from fixed full model.",
+      "reused": false
+    },
+    {
+      "id": "clusters128",
+      "label": "Clusters C=128",
+      "completed_folds": 10,
+      "missing_folds": [],
+      "complete_10fold": true,
+      "definition": "Only latent cluster count changed from fixed full model.",
+      "reused": false
+    },
+    {
+      "id": "main",
+      "label": "Full H-DrugNet, C=32",
+      "completed_folds": 10,
+      "missing_folds": [],
+      "complete_10fold": true,
+      "definition": "Corrected fixed configuration; full10fold results reused.",
+      "reused": true
+    }
+  ],
+  "planned_new_runs": 70,
+  "planned_reused_runs": 20,
+  "completed_new_runs": 70,
+  "completed_reused_runs": 20,
+  "rule": "No partial row is published as a ten-fold mean. Fixed configuration; pretrained pair has shared extra pretraining."
+}

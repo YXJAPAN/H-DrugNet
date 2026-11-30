@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-30",
+  "scene": "warm",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "new_runs": 70,
+  "reused_runs": 20,
+  "table_rows": [
+    {
+      "id": "no_cam",
+      "panel": "A",
+      "label": "CAM contribution disabled (alpha=0)",
+      "reuse": "experiments/revision_suite/no_fusion/warm",
+      "definition": "Both drug/effect interaction contributions disabled; reuse validated alpha0 outputs. CAM computation is not physically removed."
+    },
+    {
+      "id": "no_hslm",
+      "panel": "A",
+      "label": "Without HSLM drug branch",
+      "definition": "Drug structural encoder and pooling removed. CAM drug representation renormalized to weight1; side-effect GAM/CAM fusion unchanged.",
+      "config": "configs/table5/no_hslm.json"
+    },
+    {
+      "id": "topology_only",
+      "panel": "B",
+      "label": "Molecular topology only",
+      "definition": "All atom attributes replaced by identical109D vector e1; graph topology retained in both drug pathways. Side-effect MedDRA inputs retained. Not IGMC.",
+      "config": "configs/table5/topology_only.json"
+    },
+    {
+      "id": "frozen_encoder",
+      "panel": "B",
+      "label": "Frozen pretrained drug encoder",
+      "definition": "Same-fold fitting-only supervised drug GAT+DiffPool reused and frozen. CAM/effect GAM/heads freshly initialized and trainable. Not a generic fixed-embedding baseline.",
+      "config": "configs/table5/frozen_encoder.json"
+    },
+    {
+      "id": "finetune_encoder",
+      "panel": "B",
+      "label": "Trainable pretrained drug encoder",
+      "definition": "Same drug checkpoint and same remaining initialization as frozen_encoder; drug encoder trainable. Both share pretraining cost.",
+      "config": "configs/table5/finetune_encoder.json"
+    },
+    {
+      "id": "clusters16",
+      "panel": "C",
+      "label": "Clusters C=16",
+      "definition": "Only latent cluster count changed from fixed full model.",
+      "config": "configs/table5/clusters16.json"
+    },
+    {
+      "id": "clusters64",
+      "panel": "C",
+      "label": "Clusters C=64",
+      "definition": "Only latent cluster count changed from fixed full model.",
+      "config": "configs/table5/clusters64.json"
+    },
+    {
+      "id": "clusters128",
+      "panel": "C",
+      "label": "Clusters C=128",
+      "definition": "Only latent cluster count changed from fixed full model.",
+      "config": "configs/table5/clusters128.json"
+    },
+    {
+      "id": "main",
+      "panel": "C",
+      "label": "Full H-DrugNet, C=32",
+      "reuse": "experiments/revision_suite/main/warm",
+      "definition": "Corrected fixed configuration; full10fold results reused."
+    }
+  ],
+  "selection": "inner-validation observed RMSE",
+  "epochs": 500,
+  "patience": 20,
+  "seed": 20261125,
+  "lr": 0.0001,
+  "pretraining": "Frozen/trainable pair uses same-fold selected main drug encoder only; added fitting stages have a shared pretraining cost, unlike from-scratch controls."
+}

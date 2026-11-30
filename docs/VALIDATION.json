@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-01",
+  "pytest": {
+    "passed": 35,
+    "skipped": 1,
+    "skip_reason": "Legacy comparison requires HDRUGNET_LEGACY; preserved upstream source is not bundled."
+  },
+  "compileall": "PASS",
+  "bash_syntax": "PASS",
+  "training_cli_help": "PASS",
+  "five_input_file_checksums": "PASS against authorized original dataset",
+  "plotting_without_private_qa_tools": "PASS",
+  "fresh_environment_install": "NOT_RUN",
+  "new_training": "NOT_RUN; unchanged scientific trainers and tested model forward/backward",
+  "archive_excludes": [
+    "datasets/data",
+    "checkpoints",
+    "virtual environments",
+    "runtime logs",
+    "review correspondence"
+  ]
+}

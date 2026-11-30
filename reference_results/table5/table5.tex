@@ -1,0 +1,24 @@
+% Generated from verified per-fold results. PENDING is not a numerical result.
+\begin{table*}[!t]
+\centering\scriptsize
+\caption{Warm-start ablation study under the corrected protocol. Values are ten-fold means $\pm$ sample SD. The frozen and trainable pretrained encoders share the same-fold pretrained initialization and its additional pretraining cost. Other controls use the fixed from-scratch configuration.}
+\label{tab:table5_revision}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+Variant / Setting & mAP & AUC & NDCG@10 & Precision@15 & Recall@15 & SCC & RMSE & MAE \\
+\midrule
+\multicolumn{9}{l}{\textit{A. Model components}} \\
+CAM contribution disabled ($\alpha$=0) & $0.454 \pm 0.029$ & $0.799 \pm 0.008$ & $0.535 \pm 0.028$ & $0.215 \pm 0.005$ & $0.695 \pm 0.012$ & $0.430 \pm 0.013$ & $1.044 \pm 0.028$ & $0.788 \pm 0.022$ \\
+Without HSLM drug branch & $0.484 \pm 0.025$ & $0.836 \pm 0.035$ & $0.562 \pm 0.025$ & $0.222 \pm 0.006$ & $0.709 \pm 0.024$ & $0.452 \pm 0.026$ & $1.034 \pm 0.051$ & $0.778 \pm 0.044$ \\
+\multicolumn{9}{l}{\textit{B. Molecular input and encoder training}} \\
+Molecular topology only & $0.469 \pm 0.016$ & $0.806 \pm 0.005$ & $0.549 \pm 0.015$ & $0.218 \pm 0.004$ & $0.699 \pm 0.009$ & $0.433 \pm 0.012$ & $1.067 \pm 0.041$ & $0.802 \pm 0.033$ \\
+Frozen pretrained drug encoder & $0.460 \pm 0.018$ & $0.810 \pm 0.010$ & $0.540 \pm 0.018$ & $0.217 \pm 0.003$ & $0.700 \pm 0.013$ & $0.421 \pm 0.019$ & $1.042 \pm 0.033$ & $0.788 \pm 0.023$ \\
+Trainable pretrained drug encoder & $0.457 \pm 0.018$ & $0.804 \pm 0.008$ & $0.538 \pm 0.018$ & $0.216 \pm 0.003$ & $0.698 \pm 0.013$ & $0.423 \pm 0.016$ & $1.048 \pm 0.039$ & $0.793 \pm 0.030$ \\
+\multicolumn{9}{l}{\textit{C. Cluster capacity}} \\
+Clusters C=16 & $0.464 \pm 0.023$ & $0.814 \pm 0.028$ & $0.545 \pm 0.023$ & $0.218 \pm 0.004$ & $0.701 \pm 0.014$ & $0.434 \pm 0.024$ & $1.042 \pm 0.036$ & $0.804 \pm 0.038$ \\
+Clusters C=64 & $0.467 \pm 0.025$ & $0.818 \pm 0.035$ & $0.548 \pm 0.024$ & $0.219 \pm 0.006$ & $0.705 \pm 0.019$ & $0.443 \pm 0.034$ & $1.034 \pm 0.046$ & $0.788 \pm 0.042$ \\
+Clusters C=128 & $0.448 \pm 0.014$ & $0.802 \pm 0.005$ & $0.530 \pm 0.016$ & $0.215 \pm 0.003$ & $0.696 \pm 0.014$ & $0.422 \pm 0.011$ & $1.048 \pm 0.046$ & $0.802 \pm 0.047$ \\
+Full H-DrugNet, C=32 & $0.460 \pm 0.021$ & $0.807 \pm 0.028$ & $0.541 \pm 0.018$ & $0.216 \pm 0.004$ & $0.699 \pm 0.014$ & $0.433 \pm 0.015$ & $1.065 \pm 0.050$ & $0.804 \pm 0.047$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}

@@ -1,0 +1,268 @@
+{
+  "status": "COMPLETE",
+  "families": [
+    {
+      "family": "fixed_from_scratch_controls",
+      "comparisons": [
+        {
+          "reference": "main",
+          "control": "no_cam",
+          "metric": "rmse",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.020774219331052224,
+          "paired_t_p_unadjusted": 0.13655021906877787,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "no_cam",
+          "metric": "mae",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.01628992676464236,
+          "paired_t_p_unadjusted": 0.25023998780466555,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "no_cam",
+          "metric": "spearman",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.0034665744872369396,
+          "paired_t_p_unadjusted": 0.5558923413058798,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "no_cam",
+          "metric": "pu_macro_map",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.006319048852750775,
+          "paired_t_p_unadjusted": 0.5528601748448401,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "no_hslm",
+          "metric": "rmse",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.030891196429369838,
+          "paired_t_p_unadjusted": 0.1056462046459017,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "no_hslm",
+          "metric": "mae",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.02593065156521126,
+          "paired_t_p_unadjusted": 0.17202575253113403,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "no_hslm",
+          "metric": "spearman",
+          "n_folds": 10,
+          "reference_minus_control_mean": -0.019233022268087863,
+          "paired_t_p_unadjusted": 0.04461574016829531,
+          "holm_adjusted_p": 0.9815462837024969
+        },
+        {
+          "reference": "main",
+          "control": "no_hslm",
+          "metric": "pu_macro_map",
+          "n_folds": 10,
+          "reference_minus_control_mean": -0.023418978805752742,
+          "paired_t_p_unadjusted": 0.005363849349449381,
+          "holm_adjusted_p": 0.12873238438678514
+        },
+        {
+          "reference": "main",
+          "control": "topology_only",
+          "metric": "rmse",
+          "n_folds": 10,
+          "reference_minus_control_mean": -0.0017420682703335854,
+          "paired_t_p_unadjusted": 0.9174565024898957,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "topology_only",
+          "metric": "mae",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.002616264311602723,
+          "paired_t_p_unadjusted": 0.8780224562111786,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "topology_only",
+          "metric": "spearman",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.0003396920694242023,
+          "paired_t_p_unadjusted": 0.9567398487054464,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "topology_only",
+          "metric": "pu_macro_map",
+          "n_folds": 10,
+          "reference_minus_control_mean": -0.009164573293692047,
+          "paired_t_p_unadjusted": 0.27120026865406943,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "clusters16",
+          "metric": "rmse",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.023425116854056273,
+          "paired_t_p_unadjusted": 0.20177166558353749,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "clusters16",
+          "metric": "mae",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.00035731988873441976,
+          "paired_t_p_unadjusted": 0.9825949255447841,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "clusters16",
+          "metric": "spearman",
+          "n_folds": 10,
+          "reference_minus_control_mean": -0.0009808368901959685,
+          "paired_t_p_unadjusted": 0.8957837518796876,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "clusters16",
+          "metric": "pu_macro_map",
+          "n_folds": 10,
+          "reference_minus_control_mean": -0.00435350966293524,
+          "paired_t_p_unadjusted": 0.6751985380972015,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "clusters64",
+          "metric": "rmse",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.031300036840914605,
+          "paired_t_p_unadjusted": 0.16559841849652152,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "clusters64",
+          "metric": "mae",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.0167595955102129,
+          "paired_t_p_unadjusted": 0.4894555109580411,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "clusters64",
+          "metric": "spearman",
+          "n_folds": 10,
+          "reference_minus_control_mean": -0.01006035899709264,
+          "paired_t_p_unadjusted": 0.4489667800082823,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "clusters64",
+          "metric": "pu_macro_map",
+          "n_folds": 10,
+          "reference_minus_control_mean": -0.006973161312748566,
+          "paired_t_p_unadjusted": 0.4198740911507267,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "clusters128",
+          "metric": "rmse",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.017019959420830778,
+          "paired_t_p_unadjusted": 0.24898385250523097,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "clusters128",
+          "metric": "mae",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.0023227353756410498,
+          "paired_t_p_unadjusted": 0.8914965380733672,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "main",
+          "control": "clusters128",
+          "metric": "spearman",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.011553420921756912,
+          "paired_t_p_unadjusted": 0.03854592742040739,
+          "holm_adjusted_p": 0.88655633066937
+        },
+        {
+          "reference": "main",
+          "control": "clusters128",
+          "metric": "pu_macro_map",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.012001720763076863,
+          "paired_t_p_unadjusted": 0.06842877806403347,
+          "holm_adjusted_p": 1
+        }
+      ]
+    },
+    {
+      "family": "matched_pretraining_freeze_control",
+      "comparisons": [
+        {
+          "reference": "finetune_encoder",
+          "control": "frozen_encoder",
+          "metric": "rmse",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.006441629386733305,
+          "paired_t_p_unadjusted": 0.668744138642851,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "finetune_encoder",
+          "control": "frozen_encoder",
+          "metric": "mae",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.005472312818838787,
+          "paired_t_p_unadjusted": 0.6699432665388367,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "finetune_encoder",
+          "control": "frozen_encoder",
+          "metric": "spearman",
+          "n_folds": 10,
+          "reference_minus_control_mean": 0.001785877059199481,
+          "paired_t_p_unadjusted": 0.7695685733906048,
+          "holm_adjusted_p": 1
+        },
+        {
+          "reference": "finetune_encoder",
+          "control": "frozen_encoder",
+          "metric": "pu_macro_map",
+          "n_folds": 10,
+          "reference_minus_control_mean": -0.0028742294189617714,
+          "paired_t_p_unadjusted": 0.0850518365641065,
+          "holm_adjusted_p": 0.340207346256426
+        }
+      ]
+    }
+  ],
+  "caveat": "Exploratory paired-fold t tests. CV training sets overlap. Pretrained controls have shared additional pretraining and their own declared four-metric family. No significance-based result selection."
+}

@@ -1,115 +1,101 @@
 # H-DrugNet
 
-H-DrugNet is a deep learning framework designed to predict the frequency of drug side effects. By integrating a Hierarchical Representation strategy with Differentiable Pooling (DiffPool), the model effectively captures multi-level structural dependencies within drug molecules and their pharmacological associations.
+Source release for the corrected H-DrugNet revision implementation: molecular graph encoding, per-drug contextual attention, masked differentiable pooling, explicit supervision masks, and warm/cold evaluation.
 
----
+## Layout
 
-## 🛠 Requirements
+- `src/hdrugnet/`: model, DiffPool, molecular features, splitting, losses and metrics.
+- `scripts/train.py`: fixed model and pooling/depth controls; training, validation selection, test evaluation and profiling.
+- `scripts/train_table5.py`, `table5_models.py`: component, input, pretrained-encoder and cluster-count controls.
+- `scripts/run_suite.py`, `run_table5.py`: GPU scheduling and checkpoint recovery.
+- `scripts/analyze_checkpoint.py`, `postprocess_revision.py`, `update_kde_figure.py`: representation, cluster, PU, chemical-similarity and descriptive KDE analyses.
+- `configs/`: fixed settings and experiment registries.
+- `tests/`: correctness and orchestration checks.
+- `reference_results/table5/`: completed ten-fold reference statistics and plot.
+- `docs/`: packaging provenance and experiment definitions.
 
-* torch==1.12.1+cu113
-* torch-geometric==1.7.2
-* torch-cluster==1.6.0
-* torch-scatter==2.0.9
-* torch-sparse==0.6.15
-* rdkit==2022.9.4
-* numpy==1.22.4
-* pandas==1.5.1
-* scipy==1.10.1
-* scikit-learn==1.2.1
-* networkx==2.8.8
+## Environment
 
----
+Tested with Python 3.10.13, PyTorch 2.2.1 + CUDA 11.8 and PyG 2.8.1. The full tested versions are in `requirements.txt`. Use a CUDA-capable Linux host for formal runs. Install the matching CUDA PyTorch wheel first:
 
-##  Files
+```bash
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install 'torch==2.2.1+cu118' --index-url https://download.pytorch.org/whl/cu118
+python -m pip install -r requirements.txt
+python -m pip install -e . --no-deps
+python -m pytest -q
+```
 
-### 1. Data
+Pinned versions describe the validated runtime; installing from a fresh external package index was not tested as part of packaging. If a pinned wheel is unavailable, use the validated environment or record and validate a compatible replacement rather than silently claiming exact reproduction.
 
-This folder contains the standardized drug-side effect datasets and preprocessing matrices.
+## Data
 
-* **frequency_data.txt**
-  The standardized drug side effect frequency classes used in our study.
+Data are **not bundled**. Prepare a data root with this structure:
 
-* **drug_SMILES_750.csv**
-  The SMILES representations of 750 drugs.
+```text
+datasets/
+  data/
+    raw_frequency_750.mat
+    mask_mat_750.mat
+    blind_mask_mat_750.mat
+    drug_SMILES_750.csv
+    side_effect_label_750.mat
+```
 
-* **raw_frequency_750.mat**
-  The original matrix of drug-adverse effect frequencies (highly sparse).
+The frequency matrix has shape 750 x 994, with values 0–5. Zero denotes an unobserved entry, not a clinically verified negative. MAT keys and molecular ordering must match the supplied dataset. `datasets/expected_files.json` contains the expected SHA256 and sizes. No download link is asserted for files whose redistribution route has not been verified.
 
-* **side_effect_label_750.mat**
-  The encoded features of side effects.
+Either use `datasets/` or point to an existing authorized dataset root (the parent of `data/`):
 
-* **mask_mat_750.mat**
-  The mask matrix for ten-fold cross-validation in a warm-start scenario.
+```bash
+export HDRUGNET_DATA_ROOT='/path/to/dataset_root'
+python scripts/verify_data.py
+```
 
-* **blind_mask_mat_750.mat**
-  The mask matrix for ten-fold cross-validation in a cold-start scenario.
+## Smoke run and single-fold training
 
----
+Run from the repository root with the environment activated. Choose a fresh output folder; smoke results are marked separately and are not scientific experiment results.
 
-### 2. Experimental Scenarios
+```bash
+PYTHONPATH=src python scripts/train.py --legacy "${HDRUGNET_DATA_ROOT:-datasets}" --scene warm --fold 0 --device cuda:0 --epochs 1 --smoke-batches 1 --output experiments/smoke_main
+```
 
-* **warm-scene_data/**
-  Contains side effects and drug data specific to the **warm-start scenario**.
+Formal fixed configuration, with validation-only checkpoint selection:
 
-* **cold-scene_data/**
-  Contains side effects and drug data specific to the **cold-start (blind) scenario**.
+```bash
+PYTHONPATH=src python scripts/train.py --config configs/experiments/main.json --legacy "${HDRUGNET_DATA_ROOT:-datasets}" --scene warm --fold 0 --device cuda:0 --output experiments/main_warm_fold0
+```
 
----
+Add `--resume` to the same command to restore `last.pt`. Resumption checks configuration, data and source hashes. Historical outputs from a different trainer must not be relabeled as corrected results. Saved outputs include selected and last checkpoints, epoch logs, masks, environment/provenance, predictions and metrics. CUDA hardware/library differences may affect numerical reproducibility.
 
-### 3. Code Implementation
+## Full suite and Table 5
 
-* **Net.py**
-  Defines the main architecture of the H-DrugNet model.
+A fresh release contains no checkpoints or experiment outputs. First generate the corrected main warm/cold runs and pooling controls:
 
-* **diffpool_layer.py**
-  Implements the Differentiable Pooling layer:
+```bash
+bash scripts/run_revision.sh --stage all --gpus 0,1,2,3
+```
 
-  * Learns node clustering for hierarchical representation
-  * Computes auxiliary **Link Prediction Loss** and **Entropy Loss**
+Then run the Table 5 suite:
 
-* **vector.py**
-  Converts drug SMILES into graph representations (nodes and edges) for GNN processing.
+```bash
+bash scripts/platform_table5.sh --stage all --gpus 0,1,2,3
+```
 
-* **utils.py**
-  Provides utility functions for:
+For two allocated GPUs use `--gpus 0,1`. Submit one coordinator per output directory; do not submit duplicate commands to share the same output. Each worker runs one fold job per GPU. Keep the default `experiments/revision_suite` output layout: Table 5 reuses the ten warm main and alpha=0 results there, and the pretrained controls require the same-fold main `best.pt`. A source-only fresh checkout therefore needs these prerequisite runs even though the original working project already completed them.
 
-  * Data loading
-  * Evaluation metrics
-  * General preprocessing
+Table 5 performs 70 new fold runs and reuses 20 existing folds. Completed runs are skipped, interrupted runs resume from `last.pt`, and final outputs appear in `experiments/table5_ablation/summary/`. The `--stage pilot` option runs only fold 0 of the seven new settings. `--stage summarize` only regenerates statistics and figures from existing outputs.
 
-* **warm-scene.py**
-  Execution script for the warm-start scenario
-  *(750 drugs, 994 side effects)*
+Use the default environment location `.venv` for shell wrappers, or set `HDRUGNET_PYTHON=/absolute/path/to/python`. Formal jobs use validation observed-pair RMSE, seed 20261125 and the checked-in fixed configs; no test-driven hyperparameter selection is intended. Across-fold mean/SD and descriptive intervals are provided. Paired tests are exploratory because CV fitting sets overlap.
 
-* **cold-scene.py**
-  Execution script for the cold-start scenario
-  *(750 drugs, 994 side effects)*
+## Interpretation and figures
 
----
+The reference exports contain measured results, not placeholders. The full C=32 configuration does not lead this ablation table: removing the structural branch has the best means on seven metrics; C=64 has the lowest mean RMSE. Mean rankings alone do not establish statistical significance. The frozen/fine-tuned encoder pair shares additional same-fold supervised pretraining and must not be described as an equal-cost from-scratch comparison. Disabling CAM with alpha=0 removes its prediction contribution but does not physically remove its computation.
 
-##  Methodology: Hierarchical Pooling
+Descriptive KDE curves use observed frequency levels 1–5. A density plot does not establish usable classification thresholds. External figure audits are optional via `HDRUGNET_FIGURE_QA=/path/to/audit/scripts`; otherwise inspect exported figures manually. Absence of external QA must not be reported as an audit pass.
 
-The core innovation of **H-DrugNet** lies in modeling drugs at multiple levels of granularity.
+## Attribution and release scope
 
-### Key Mechanisms
+The implementation derives from supplied A3Net/DiffPool code and the historical molecular feature converter. Engineering corrections and renaming are not claims of new methodological components. See `docs/PACKAGING_NOTES.md`. No blanket open-source license is assigned in this package; confirm authorship, upstream terms and data redistribution rights before a public release.
 
-* **Aggregate Atoms**
-  Learns an assignment matrix to group atoms into higher-level functional motifs.
-
-* **Structural Integrity**
-  Uses **Link Prediction Loss** to preserve the topological structure of the original graph after pooling.
-
-* **Deterministic Assignment**
-  Applies **Entropy Loss** to reduce uncertainty in node-to-cluster assignments.
-
----
-
-##  Contact
-
-If you have any questions or suggestions regarding the code or the research:
-
-**Changming Yao**
-China University of Geosciences (Wuhan)
-
-📧 Email: [yaochangming@cug.edu.cn]
-🆔 ORCID: 0009-0003-5928-2647
+This folder contains source and reference summaries only. It does not include datasets, trained weights, private review correspondence or the original experimental archive.

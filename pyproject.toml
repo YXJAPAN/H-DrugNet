@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "hdrugnet"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["torch", "torch-geometric", "numpy", "scipy", "pandas", "scikit-learn", "rdkit"]
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts"]
+testpaths = ["tests"]
